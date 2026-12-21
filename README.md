@@ -12,12 +12,21 @@
 
 ## Запуск
 
+Требуется **Node.js >= 24**.
+
 ```bash
 npm install        # ставит зависимости
 npm run dev        # дев-сервер на http://localhost:5173
 npm run build      # продакшн-сборка (tsc -b && vite build) в dist/
 npm run preview    # предпросмотр собранного билда
 npm run typecheck  # только проверка типов
+```
+
+Или через Docker Compose:
+
+```bash
+docker compose up --build        # прод-сборка за nginx на http://localhost:8080
+docker compose --profile dev up  # Vite HMR в контейнере на http://localhost:5173
 ```
 
 > **Про реестр npm.** В проекте лежит `.npmrc` с `registry=https://registry.npmjs.org/`,
@@ -31,6 +40,7 @@ npm run typecheck  # только проверка типов
 - **React 19 + Vite 8 + TypeScript 7** (строгий режим, `noUnusedLocals`/`noUnusedParameters`).
 - **Tailwind CSS 4** — кастомная тёмно-фэнтезийная палитра и компоненты (`@theme`/`@utility` в `src/index.css`).
 - **zustand** — состояние персонажа и навигация визарда.
+- **jsPDF + html2canvas-pro** — экспорт готового листа персонажа в PDF (подгружаются лениво).
 - **localStorage** — персистентность между сессиями через безопасную обёртку
   с `try/catch` (приложение не падает, если хранилище недоступно).
 - Шрифты Cinzel (заголовки) + EB Garamond (текст) с Google Fonts.
@@ -55,6 +65,7 @@ src/
     store.ts         # zustand-стор + шаги визарда
     storage.ts       # безопасная обёртка localStorage
     io.ts            # экспорт/импорт JSON
+    pdf.ts           # экспорт листа персонажа в PDF (jsPDF + html2canvas-pro)
   components/
     steps/           # 10 шагов визарда
     ui/              # переиспользуемые карточки
@@ -107,8 +118,8 @@ lowest** с рероллом и распределением. Итоги пок�
 
 **Итог и экспорт.** Красивый лист персонажа + блок гайда. Экспорт/импорт JSON
 (с миграцией на дефолты, чтобы старые/частичные файлы не ломали приложение),
-печать/«как карточка» (отдельные `@media print` стили — светлый пергамент,
-скрытый интерфейс), кнопка «Создать нового».
+экспорт в PDF (ленивая загрузка `jsPDF` + `html2canvas-pro`), печать/«как карточка»
+(отдельные `@media print` стили — светлый пергамент, скрытый интерфейс), кнопка «Создать нового».
 
 ---
 
